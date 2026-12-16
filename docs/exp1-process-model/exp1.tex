@@ -1,0 +1,460 @@
+% =====================================================================
+% Experiment 1 - E-waste Pickup and Recycling System
+% LAKSH JAISWAL | 24BAI0111
+% Compile using pdfLaTeX (run twice for references and table numbering).
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,longtable,xltabular}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{graphicx}
+\usepackage{float}
+=
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.5em}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  skip=5pt,
+  justification=centering
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lfoot{\small LAKSH JAISWAL -- 24BAI0111}
+\rfoot{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+
+\newcommand{\studentcaption}[1]{#1\\\textit{Prepared by LAKSH JAISWAL (24BAI0111)}}
+\newcommand{\placeholder}[1]{\textit{[To be filled before submission: #1]}}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries EXPERIMENT 1}\\[5pt]
+    {\LARGE\bfseries Analysis and Identification of a Suitable\\
+    Software Process Model}\\[100pt]
+    {\large\bfseries E-waste Pickup and Recycling System}\\[80pt]
+    \textbf{LAKSH JAISWAL}\\
+    \textbf{Register Number: 24BAI0111}\\[5pt]
+    BCSE301P -- Software Engineering Lab\\
+    School of Computer Science and Engineering\\
+    Vellore Institute of Technology, Vellore\\[10pt]
+    \textbf{Date: 09 December 2026}
+\end{center}
+
+\vspace{100pt}
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Experiment details}}
+\begin{tabularx}{0.92\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Item} & \textbf{Details}\\
+\midrule
+Experiment number & 1 of 10\\
+Experiment title & Analysis and Identification of Suitable Process Models\\
+Project & E-waste Pickup and Recycling System\\
+Course & BCSE301P -- Software Engineering Lab\\
+Student & LAKSH JAISWAL\\
+Register number & 24BAI0111\\
+Faculty & Prof. Anil Kumar K, SCOPE, VIT Vellore\\
+Submission date & 09 December 2026\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Aim}
+
+To study the characteristics and requirements of the E-waste Pickup and Recycling System, compare suitable software development process models, and select the most appropriate model using a weighted decision matrix. The selected model is intended to guide the planning, design, development and testing activities of the project throughout the remaining laboratory experiments.
+
+
+\section{Tools Used (with Versions)}
+
+The following tools were used for preparing the experiment reports, diagrams,
+calculations and project schedule. The installed software versions should be
+verified before final submission.
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Tools used for the project experiment 1 and 2}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.3cm}X@{}}
+\toprule
+\textbf{Tool} & \textbf{Version} & \textbf{Purpose}\\
+\midrule
+LaTeX / pdfLaTeX
+& \placeholder{TeX Live or MiKTeX version}
+& Preparing and compiling the experiment reports.\\
+
+Overleaf
+& Web application; version not applicable
+& Writing and editing LaTeX source code.\\
+
+Git
+& \placeholder{Installed Git version}
+& Version control and experiment tagging.\\
+
+GitHub
+& Web platform; version not applicable
+& Hosting the project repository and experiment artefacts.\\
+
+LibreOffice Calc / Microsoft Excel
+& \placeholder{Actual version used}
+& Weighted decision matrix, COCOMO and PERT calculations.\\
+
+TikZ
+& \placeholder{PGF/TikZ version}
+& Drawing process-flow diagrams and charts in LaTeX.\\
+
+Canva
+& Web application; version not applicable
+& Preparing the Sprint 0 development-plan diagram.\\
+
+draw.io (diagrams)
+& Web application; version not applicable
+& Creating the four Work Breakdown Structure views.\\
+
+ProjectLibre
+& \placeholder{Installed ProjectLibre version}
+& Project scheduling, task dependencies, resource assignment,
+Gantt chart and critical-path analysis.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Brief Theory}
+
+A software process model describes the activities followed by a development team to build and maintain a software system. It gives an organised way to move from understanding the problem to designing, implementing, testing and delivering the application. Choosing a suitable process model is important because the way a project is planned affects its cost, development time, quality and ability to handle changes.
+
+Different models are useful in different situations. The Waterfall model follows a sequence of phases and is more suitable when requirements are stable. The Incremental model divides the system into smaller functional parts and delivers them one by one. Prototyping helps clarify requirements by creating an early version of an interface or feature. The Spiral model focuses on identifying and reducing risks during repeated development cycles. The Unified Process uses iterative, use-case-driven phases and maintains detailed project artefacts. Scrum is an Agile framework in which work is organised into short sprints, with regular reviews and changes to the product backlog.
+
+For the E-waste Pickup and Recycling System, some requirements are known, such as citizen registration, item listing and pickup booking. Other details, including credit-point rules, accepted item categories, pickup-slot policies and recycler confirmation, may change after feedback. The system also includes technical challenges such as pickup-route planning and payment-gateway integration. Therefore, a process that supports early delivery, feedback and risk investigation is useful.
+
+A weighted decision matrix provides a structured way to compare process models. Each criterion is assigned a weight according to its importance, and every model receives a score from 1 to 5. The weighted score is calculated by multiplying each criterion's weight by the model's score, adding the contributions and dividing the total by 100. The comparison supports a reasoned selection rather than relying only on personal preference.
+
+\section{Procedure Followed}
+
+The following procedure was followed to analyse the project and select a suitable process model.
+
+\begin{enumerate}
+    \item \textbf{Project identification:} Selected Project 11, E-waste Pickup and Recycling System, from the project list provided in the laboratory instructions.
+    \item \textbf{Project understanding:} Identified the main users, external system, problem statement, major features and semester scope.
+    \item \textbf{Actor identification:} Listed the Citizen, Collector, Recycler, Payment Gateway and Administrator roles and described their responsibilities.
+    \item \textbf{Project characteristic analysis:} Rated requirement clarity, expected requirement change, technical risk, need for early delivery, availability of users for feedback, and need for formal documentation or compliance on a scale of 1 to 5.
+    \item \textbf{Model shortlisting:} Selected Waterfall, Incremental, Prototyping, Spiral, Unified Process (RUP) and Scrum for comparison.
+    \item \textbf{Criteria weighting:} Assigned weights to the decision criteria, ensuring that the total weight was 100.
+    \item \textbf{Model scoring:} Scored each shortlisted model from 1 (poor fit) to 5 (excellent fit) against every criterion.
+    \item \textbf{Weighted calculation:} Multiplied each score by its corresponding weight, added the contributions and divided each total by 100.
+    \item \textbf{Selection and tailoring:} Compared the results and selected a combined Incremental and Scrum approach, supported by a short prototyping phase and time-boxed risk investigations.
+    \item \textbf{Documentation:} Recorded the project description, comparison, calculations, decision, proposed sprint plan and risks in this report.
+\end{enumerate}
+
+\subsection{Project description and scope}
+
+The E-waste Pickup and Recycling System is a web and mobile application intended to connect citizens who want to dispose of old electronic items with collectors and authorised recyclers. A citizen can register, list electronic items such as phones, laptops, batteries, chargers and small appliances, provide item details and book a pickup slot. The system groups nearby pickup requests and provides a planned route to the collector. The collector verifies the items, records their actual weight and transfers the collected consignment to a recycler. The recycler confirms the item category and weight and records the recycling status. After the required confirmation, the citizen receives credit points that can be redeemed through an external payment gateway.
+
+The semester scope includes citizen registration, item listing, pickup scheduling, collector assignment and route planning, recycler confirmation, credit points, payout processing and status notifications. A refurbished-goods marketplace, producer EPR certificate trading and the physical processing of e-waste are outside the current project scope.
+
+\subsection{Actors and responsibilities}
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Actors and responsibilities in the E-waste Pickup and Recycling System}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}p{2.5cm}X@{}}
+\toprule
+\textbf{Actor} & \textbf{Type} & \textbf{Responsibility}\\
+\midrule
+Citizen & Primary actor & Registers, lists electronic items, books a pickup slot, tracks pickup status, earns credit points and requests payout.\\
+Collector & Primary actor & Views assigned pickups, follows the planned route, verifies items, records actual weight and marks pickup completion.\\
+Recycler & Primary actor & Registers the facility, receives consignments, confirms item category and weight, and records recycling confirmation.\\
+Payment gateway & External system & Processes credit-point payouts and applicable pickup fees; returns payment success or failure and handles refunds.\\
+Administrator & Supporting actor & Manages accounts, verifies recycler registrations and maintains item categories, credit rules and service areas.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Project characteristics}
+
+Each characteristic is rated from 1 (low) to 5 (high).
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Project characteristics and ratings}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.5cm}cX@{}}
+\toprule
+\textbf{Characteristic} & \textbf{Rating} & \textbf{Reason}\\
+\midrule
+Requirement clarity & 3 & The main workflow is understood, but credit formulas, accepted item categories, slot rules and recycler confirmation details still need refinement.\\
+Expected requirement change & 4 & Credit rules, item categories and payout policies may change after users and recyclers review the system.\\
+Technical risk & 4 & Pickup-route planning, location handling and payment-gateway integration involve technical challenges that need early investigation.\\
+Need for early delivery & 4 & A working booking flow should be available early to demonstrate progress and gather feedback during the semester.\\
+Availability of users for feedback & 3 & Citizens can be approached relatively easily, while collectors and recyclers may be harder to reach.\\
+Need for formal documentation or compliance & 3 & E-waste handling requires traceable records. The system should retain collection and recycler-confirmation information, while the laboratory also requires design documentation.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Process models considered}
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Comparison of shortlisted software process models}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}p{4.2cm}X@{}}
+\toprule
+\textbf{Model} & \textbf{Main idea} & \textbf{Suitability for this project}\\
+\midrule
+Waterfall & Development proceeds through sequential phases. & Less suitable because credit rules and item categories may change, and feedback would arrive late.\\
+Incremental & The system is delivered in planned functional increments. & Suitable because citizen, collector, recycler and credit features can be developed and demonstrated in stages.\\
+Prototyping & An early prototype is created to clarify requirements. & Useful for exploring booking screens, route displays and payment flows before full implementation.\\
+Spiral & Development cycles focus on planning and risk analysis. & Useful for routing and payment risks, but can introduce more management overhead than needed for an individual project.\\
+Unified Process (RUP) & Iterative and use-case-driven development with defined phases. & Supports structured modelling, but its documentation and process overhead may be high for one developer.\\
+Scrum & Work is organised into sprints with a prioritised backlog and regular reviews. & Supports changing requirements and regular delivery, but its team roles and ceremonies need to be simplified for an individual project.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Weighted decision matrix}
+
+The criteria and weights used for the comparison are shown below. The weights add up to 100.
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Criteria and weights for process-model selection}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.7cm}cX@{}}
+\toprule
+\textbf{Criterion} & \textbf{Weight} & \textbf{Reason for importance}\\
+\midrule
+Early validation of routing and gateway risks & 20 & These are major technical uncertainties and should be investigated early.\\
+Adapting to changing credit and category rules & 15 & Rules may change after feedback from citizens and recyclers.\\
+Suitability for a single developer & 15 & The process should avoid unnecessary role and meeting overhead.\\
+Early usable pickup-booking flow & 10 & A working booking flow is needed for early demonstration.\\
+Feedback from citizens, collectors and recyclers & 10 & Feedback helps validate the workflow and practical assumptions.\\
+Independent delivery of actor modules & 10 & Functional areas can be implemented and reviewed in separate increments.\\
+Chain-of-custody records and audit trail & 10 & Collection and recycler confirmation details should be traceable.\\
+Meeting the fixed semester deadline & 10 & The work must be prioritised to complete the required deliverables on time.\\
+\midrule
+\textbf{Total} & \textbf{100} &\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The weighted score is calculated using:
+
+\[
+\text{Weighted Score} =
+\frac{\sum_{i=1}^{n}(\text{Weight}_i \times \text{Model Score}_i)}{100}
+\]
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Weighted decision matrix (scores from 1 to 5)}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}Xc*{6}{>{\centering\arraybackslash}p{1.15cm}}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Wt.} & \textbf{Waterfall} & \textbf{Incremental} & \textbf{Prototype} & \textbf{Spiral} & \textbf{RUP} & \textbf{Scrum}\\
+\midrule
+Early validation of routing and gateway risks & 20 & 1 & 3 & 4 & 5 & 4 & 3\\
+Changing credit and category rules & 15 & 1 & 3 & 3 & 4 & 3 & 5\\
+Suitability for a single developer & 15 & 4 & 4 & 3 & 2 & 1 & 3\\
+Early usable booking flow & 10 & 1 & 5 & 3 & 2 & 2 & 4\\
+User feedback & 10 & 1 & 3 & 4 & 3 & 3 & 4\\
+Independent actor-module delivery & 10 & 2 & 5 & 2 & 3 & 4 & 4\\
+Chain-of-custody records and audit trail & 10 & 4 & 3 & 2 & 4 & 5 & 2\\
+Fixed semester deadline & 10 & 2 & 4 & 2 & 2 & 3 & 4\\
+\midrule
+\textbf{Weighted score} & \textbf{100} & \textbf{1.95} & \textbf{3.65} & \textbf{3.00} & \textbf{3.30} & \textbf{3.10} & \textbf{3.60}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For example, the Incremental model score is:
+
+\[
+\begin{aligned}
+S_{\text{Incremental}} = \frac{1}{100}(&20(3)+15(3)+15(4)+10(5)\\
+&+10(3)+10(5)+10(3)+10(4))\\
+=\frac{365}{100} &= 3.65
+\end{aligned}
+\]
+
+The Scrum score is:
+
+\[
+\begin{aligned}
+S_{\text{Scrum}} = \frac{1}{100}(&20(3)+15(5)+15(3)+10(4)\\
+&+10(4)+10(4)+10(2)+10(4))\\
+=\frac{360}{100} &= 3.60
+\end{aligned}
+\]
+
+\subsection{Procedure deviations and tailoring decision}
+
+The laboratory instructions describe a team-based activity. This project record is prepared as an individual submission, so the project responsibilities and process activities are considered from a single-developer perspective. The Scrum roles and events are therefore adapted rather than treated as separate team assignments.
+
+The two highest scores are Incremental (3.65) and Scrum (3.60), with a difference of only 0.05. The selected approach combines Incremental delivery with a lightweight Scrum workflow. A short prototyping phase is planned to clarify the booking and route screens, and time-boxed investigations are planned for routing and payment integration. This is a tailoring decision based on the weighted comparison, not a claim that the project has already completed these development activities.
+
+\section{Outputs}
+
+The main output of this experiment is the documented process-model selection for the E-waste Pickup and Recycling System. The tables and diagrams below represent the analysis and proposed development approach.
+
+\subsection{Output 1: Process flow for the selected approach}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm,
+  process/.style={draw,rectangle,rounded corners,align=center,
+                  minimum width=4.6cm,minimum height=0.72cm,font=\small},
+  arrow/.style={->,thick}
+]
+\node[process] (p0) {Sprint 0: Prototype and risk investigation};
+\node[process,below=of p0] (p1) {Increment 1: Citizen registration and pickup booking};
+\node[process,below=of p1] (p2) {Increment 2: Collector assignment and route planning};
+\node[process,below=of p2] (p3) {Increment 3: Recycler confirmation and traceability};
+\node[process,below=of p3] (p4) {Increment 4: Credit points, payout and notifications};
+\node[process,below=of p4] (p5) {Testing, refinement and final demonstration};
+\draw[arrow] (p0) -- (p1);
+\draw[arrow] (p1) -- (p2);
+\draw[arrow] (p2) -- (p3);
+\draw[arrow] (p3) -- (p4);
+\draw[arrow] (p4) -- (p5);
+\end{tikzpicture}
+\caption{\studentcaption{Proposed Incremental delivery plan supported by Scrum sprints}}
+\end{figure}
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{sprint0_development_plan.png}
+    \label{fig:sprint0}
+\end{figure}
+  
+\subsection{Output 2: Weighted-score comparison}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.15cm,y=0.68cm]
+\foreach \model/\score/\idx in {
+  Incremental/3.65/1,
+  Scrum/3.60/2,
+  Spiral/3.30/3,
+  RUP/3.10/4,
+  Prototyping/3.00/5,
+  Waterfall/1.95/6
+}{
+  \node[anchor=east,font=\small] at (-0.12,-\idx) {\model};
+  \fill[black!65] (0,-\idx-0.18) rectangle (\score,-\idx+0.18);
+  \node[anchor=west,font=\small] at (\score+0.06,-\idx) {\score};
+}
+\draw[->] (0,-6.55) -- (5.2,-6.55) node[right] {\small Score out of 5};
+\foreach \x in {0,1,2,3,4,5}{
+  \draw (\x,-6.5) -- (\x,-6.6);
+  \node[below,font=\scriptsize] at (\x,-6.6) {\x};
+}
+\end{tikzpicture}
+\caption{\studentcaption{Weighted scores obtained by the shortlisted process models}}
+\end{figure}
+
+\subsection{Output 3: Proposed sprint plan}
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Proposed sprint plan for the E-waste Pickup and Recycling System}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.7cm}p{1.6cm}X@{}}
+\toprule
+\textbf{Sprint} & \textbf{Duration} & \textbf{Planned work}\\
+\midrule
+Sprint 0 & 1 week & Throwaway prototype for booking and route screens; initial backlog; module-boundary sketch; time-boxed routing and payment-gateway investigations.\\
+Sprint 1 & 2 weeks & Citizen registration, item listing and pickup booking.\\
+Sprint 2 & 2 weeks & Collector assignment, pickup-route planning and pickup completion with recorded weight.\\
+Sprint 3 & 2 weeks & Recycler registration, consignment receipt, category and weight confirmation, and traceability record.\\
+Sprint 4 & 2 weeks & Credit-point calculation, payout through a gateway sandbox and status notifications.\\
+Sprint 5 & 2 weeks & Testing, interface refinement, documentation, final demonstration and schedule buffer.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Consistency Check Against Earlier Experiments}
+
+Experiment 1 is the first experiment in the Software Engineering Lab sequence. Therefore, there are no earlier experiment diagrams or models available for comparison at this stage.
+
+The project title, actors, responsibilities and semester scope established in this experiment will be treated as the baseline for subsequent experiments. The same actors should be used consistently in the Work Breakdown Structure, ER model, DFDs, use-case diagram, class diagram, interaction diagrams, architecture and test cases.
+
+The following checks will be applied when later experiment outputs are prepared:
+
+\begin{itemize}
+    \item The Citizen, Collector, Recycler, Payment Gateway and Administrator roles should remain consistent unless a justified scope change is recorded.
+    \item Pickup booking, collector assignment, item verification, recycler confirmation and credit-point release should follow the workflow defined in this experiment.
+    \item Payment processing should remain an external interaction handled by the payment gateway.
+    \item The chain-of-custody information should be represented consistently in the database and relevant process diagrams.
+    \item New requirements or changes to the project scope should be recorded and reflected in affected diagrams and documentation.
+\end{itemize}
+
+\section{Result}
+
+The characteristics of the E-waste Pickup and Recycling System were analysed, and six software process models were compared using a weighted decision matrix. The Incremental model obtained the highest score of 3.65, followed closely by Scrum with 3.60. Based on these results, a combined approach was selected in which the system will be delivered through actor-wise functional increments and managed using lightweight Scrum sprints. A short prototyping phase and early risk investigations were also included to address uncertainties in pickup routing and payment-gateway integration. Thus, a justified process-model plan has been established to guide the remaining development and documentation experiments.
+
+\section{Repository Link and Experiment Tag}
+
+The project repository is intended to contain the report and the supporting artefacts for each laboratory experiment. The final version of this experiment should be committed and tagged so that the submitted version can be identified.
+
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Repository and version-control details}}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
+\toprule
+\textbf{Item} & \textbf{Details}\\
+\midrule
+Repository name & E-waste Pickup and Recycling System\\
+Repository URL & \placeholder{Insert the actual GitHub repository URL}\\
+Experiment folder & \texttt{docs/exp1-process-model/}\\
+Report file & \texttt{exp1-process-model.tex} and compiled PDF\\
+Git tag & \texttt{exp1-final}\\
+Suggested commit message & \texttt{docs(exp1): add process model selection report}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final report and any supporting decision-matrix file should be committed to the repository. The tag \texttt{exp1-final} should be created after checking the final files and confirming that the repository URL is correct.
+
+% =====================================================================
+% 10. AI-use declaration
+% =====================================================================
+\section{AI-use Declaration}
+
+AI assistance was used only for preparing and formatting the LaTeX source code of this report and for suggesting the distribution of weights among the decision criteria in the weighted decision matrix. The decision criteria themselves were independently identified and formulated by me based on my understanding of the E-waste Pickup and Recycling System, without using AI assistance.
+
+The project understanding, identification of relevant factors and formulation of the decision criteria were carried out independently. I have reviewed the report and take responsibility for the final content, calculations and process-model selection.
+
+
+\end{document}
