@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,longtable,array,graphicx,float,xcolor,adjustbox}
+\usepackage{caption,fancyhdr,pdflscape,enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{BCSE301P -- Software Engineering Lab}\rhead{Experiment 2}
+\cfoot{\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\captionsetup{labelfont=bf,font=small}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{\underline}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{\underline}
+\newcommand{\StudentName}{LAKSH JAISWAL}
+\newcommand{\RegisterNo}{24BAI0111}
+\newcommand{\ProjectName}{E-waste Pickup and Recycling System}
+\newcommand{\RepoLink}{https://github.com/lakshjaiswal15/E-waste-picking-and-recycling}
+\newcommand{\ProcessModel}{Incremental development supported by lightweight Scrum, with a short prototyping phase and time-boxed risk investigations}
+\newcommand{\studentcaption}[1]{#1\\[-2pt]\textit{Prepared by LAKSH JAISWAL (24BAI0111)}}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% COVER PAGE -- formatted to match the Experiment 1 record
+% ------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.55cm}
+
+{\Large\bfseries EXPERIMENT 2\par}\vspace{5pt}
+{\LARGE\bfseries Work Breakdown Structure and Estimation\par}
+\vspace{0.4cm}
+{\small\href{\RepoLink}{\nolinkurl{https://github.com/lakshjaiswal15/E-waste-picking-and-recycling}}\par}
+\vspace{1.35cm}
+
+{\large\bfseries E-waste Pickup and Recycling System\par}
+\vspace{1.35cm}
+
+\textbf{LAKSH JAISWAL}\\
+\textbf{Register Number: 24BAI0111}\\[5pt]
+BCSE301P -- Software Engineering Lab\\
+School of Computer Science and Engineering\\
+Vellore Institute of Technology, Vellore\\[8pt]
+\textbf{Date: 16 December 2026}
+
+\vspace{1.0cm}
+\begin{table}[H]
+\centering
+\caption{\studentcaption{Experiment details}}
+\begin{tabularx}{0.92\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Item} & \textbf{Details}\\
+\midrule
+Experiment number & 2 of 10\\
+Experiment title & Work Breakdown Structure and Estimation\\
+Project & E-waste Pickup and Recycling System\\
+Course & BCSE301P -- Software Engineering Lab\\
+Student & LAKSH JAISWAL\\
+Register number & 24BAI0111\\
+Faculty & Prof. Anil Kumar K, SCOPE, VIT Vellore\\
+Lab sessions & 2 and 3 (2 hours each)\\
+Submission date & 16 December 2026\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\vfill
+{\large Vellore, Tamil Nadu\par}
+\end{titlepage}
+
+\section{Aim}
+To decompose the \ProjectName{} into product-based, process-based, geographic-based and role-based Work Breakdown Structures (WBS), and to estimate software size, effort, duration, staffing, cost and schedule using Basic COCOMO and three-point (PERT) estimation. The experiment also identifies work-package ownership, acceptance criteria, task dependencies, milestones and resource requirements.
+\section{Tools Used (with Versions)}
+\begin{table}[H]
+\centering
+\caption{Tools used in Experiment 2}
+\small\begin{tabularx}{\linewidth}{p{4.3cm}p{3.6cm}X}
+\toprule
+\textbf{Tool} & \textbf{Version} & \textbf{Purpose}\\
+\midrule
+TeX Live (pdfLaTeX) & 2026 & Compiling this report\\
+Overleaf & Web, accessed Dec 2026 & Editing the \LaTeX{} source\\
+TikZ/PGF, forest & PGF 3.1.11a, forest 2.1 & WBS trees and Gantt chart in the report\\
+draw.io Desktop & 32.8.8 & Drawing the four WBS trees\\
+LibreOffice Calc & 26.8.3 & COCOMO and PERT calculation sheet\\
+ProjectLibre Desktop & 1.9.8 & Schedule, resources, baseline and critical path\\
+Git & 2.56.1 & Version control and tagging\\
+GitHub & Web, accessed Dec 2026 & Hosting the team repository\\
+\bottomrule
+\end{tabularx}\normalsize
+\end{table}
+
+\section{Brief Theory}
+A WBS decomposes the complete project scope into progressively smaller deliverables and work packages. The 100\% rule requires the children of each WBS element to cover all of the parent's work and nothing outside it. Work packages should be small enough to estimate, assign to an owner and verify through acceptance criteria. This report first organises the work by product and then regroups the same packages by process, geography and responsibility.
+
+Basic COCOMO Organic Mode estimates effort from software size in KLOC. PERT estimates a work package using optimistic ($O$), most likely ($M$) and pessimistic ($P$) durations. The expected duration is $T_e=(O+4M+P)/6$, and the standard deviation is $\sigma=(P-O)/6$. The critical path is the longest chain of dependent activities; delay to an activity on that path delays the project completion date.
+\section{Procedure Followed}
+\begin{enumerate}[nosep]
+\item Carried forward the selected project and scope from Experiment 1.
+\item Listed the main product deliverables and decomposed them into 20 numbered work packages.
+\item Checked that each WBS view contains the same 20 packages exactly once.
+\item Prepared product, process, geographic and role views, with the product view three levels deep.
+\item Prepared a WBS dictionary containing description, deliverable, owner and acceptance criterion for every work package.
+\item Estimated module size in KLOC and applied Basic COCOMO Organic Mode.
+\item Estimated optimistic, most-likely and pessimistic durations for every package and calculated PERT expected duration and standard deviation.
+\item Prepared an individual-resource, finish-to-start schedule with sprint-review milestones. The schedule is provided in ProjectLibre-compatible XML/POD form for inspection and adjustment.
+\end{enumerate}
+\section{Project Description and Scope}
+The \ProjectName{} is intended to let citizens submit electronic-waste collection requests and follow the material through collection and authorised recycling. The Experiment 1 project list identifies citizens, collectors, recyclers and a payment gateway as the main actors, and identifies pickup routing and credit points as features that add design depth. The planning scope used here expands that brief into user access, pickup requests and slots, collector assignment and route viewing, OTP/weight verification, recycler intake and certificates, rewards, notifications, and administrative monitoring.
+
+\begin{table}[H]\centering\begin{tabularx}{\linewidth}{p{3cm}X}\toprule
+\textbf{Actor} & \textbf{Responsibility}\\\midrule
+Citizen & Registers, submits e-waste requests, selects a pickup slot and tracks request progress.\\
+Collector & Receives assigned pickups, views locations/routes, verifies handover and records weight.\\
+Recycler & Records received material, segregation details and recycling completion.\\
+Administrator & Monitors users, requests, collector operations and reports.\\
+Payment gateway (external) & Supports payment-related transactions only where applicable to the agreed project scope.\\\bottomrule
+\end{tabularx}\caption{Project actors carried forward from Experiment 1 and the planning scope}\end{table}
+\textbf{Scope boundary:} online sale of recovered material and vendor payment settlement are not included in this semester estimate unless separately approved. The system locations Vellore and Chennai are used as the two assumed geographic workstreams required for the geographic WBS; they do not imply two actual staffed teams.
+\section{Work Breakdown Structure}
+The product WBS has eight level-1 branches and 20 level-2 work packages. Including the project root, the diagram shows three levels. The remaining WBS views regroup the identical package IDs; they do not create additional scope.
+\begin{landscape}
+\subsection{Product-based WBS}
+\begin{figure}[H]\centering\includegraphics[width=0.96\linewidth,height=0.82\textheight,keepaspectratio]{diagrams/wbs-product.png}\caption{Product-based WBS: eight deliverable branches and 20 work packages.}\end{figure}
+\subsection{Process-based WBS}
+\begin{figure}[H]\centering\includegraphics[width=0.96\linewidth,height=0.82\textheight,keepaspectratio]{diagrams/wbs-process.png}\caption{Process-based WBS: management, requirements, design, implementation, testing, deployment and closure.}\end{figure}
+\subsection{Geographic-based WBS}
+\begin{figure}[H]\centering\includegraphics[width=0.96\linewidth,height=0.82\textheight,keepaspectratio]{diagrams/wbs-geographic.png}\caption{Geographic-based WBS: assumed Vellore and Chennai workstreams.}\end{figure}
+\subsection{Role-based WBS}
+\begin{figure}[H]\centering\includegraphics[width=0.96\linewidth,height=0.82\textheight,keepaspectratio]{diagrams/wbs-role.png}\caption{Role-based WBS: project coordination, architecture, development, quality and deployment responsibilities.}\end{figure}
+\end{landscape}
+\subsection{100\% Rule Check}
+The four views each contain the same 20 work-package IDs exactly once. Product-based level-1 branches cover six functional components plus system engineering and project management. Process, geographic and role views only change the grouping dimension. The scope boundary above prevents unrelated commercial operations from being included.
+\section{WBS Dictionary}
+The dictionary below gives the package ID, work description, tangible output, single owner and a testable acceptance criterion. All work packages are assigned to the individual student for this academic-project plan.
+\small
+\begin{longtable}{p{0.65cm}p{2.35cm}p{3.05cm}p{5.8cm}p{1.8cm}}
+\caption{WBS dictionary for all 20 work packages}\\\toprule
+\textbf{ID} & \textbf{Work package} & \textbf{Description / deliverable} & \textbf{Acceptance criterion} & \textbf{Owner}\\\midrule\endfirsthead
+\toprule\textbf{ID} & \textbf{Work package} & \textbf{Description / deliverable} & \textbf{Acceptance criterion} & \textbf{Owner}\\\midrule\endhead
+1.1 & Registration and OTP login & User registration and OTP authentication module. & Valid users can register and verify an OTP; invalid or expired OTPs are rejected. & Laksh Jaiswal\\
+1.2 & Profiles and user roles & Profile and role-management module. & Role permissions are enforced and unauthorised users cannot open restricted views. & Laksh Jaiswal\\
+2.1 & E-waste request form & Request form with category, quantity, address and photo support. & Valid request is saved with a unique ID; required fields are validated. & Laksh Jaiswal\\
+2.2 & Pickup slot booking & Pickup date/time selection function. & Full slots cannot be booked and successful booking is confirmed. & Laksh Jaiswal\\
+2.3 & Request status tracking & Status view and request history. & Latest status and status changes are associated with the correct request. & Laksh Jaiswal\\
+3.1 & Collector assignment & Assignment function using service area and collector availability. & Each confirmed request has one available collector; duplicate active assignment is prevented. & Laksh Jaiswal\\
+3.2 & Map and route view & Map display and collector route screen. & Assigned pickup locations appear correctly and ordered stops are visible. & Laksh Jaiswal\\
+3.3 & Pickup OTP and weight check & Pickup verification and weight record. & Pickup cannot close with an invalid OTP or non-positive weight. & Laksh Jaiswal\\
+4.1 & Intake and segregation log & Recycler intake and segregation record. & Intake links to a collected request and records category and quantity/weight. & Laksh Jaiswal\\
+4.2 & Recycling certificate & Recycling completion certificate/record. & Certificate is issued only for a valid intake and has a unique reference. & Laksh Jaiswal\\
+5.1 & Green reward points & Reward ledger and balance view. & Eligible event creates one correct credit; duplicate processing creates no duplicate credit. & Laksh Jaiswal\\
+5.2 & Alerts and notifications & SMS, email and application notification triggers. & Configured status events create notification records and delivery failures are logged. & Laksh Jaiswal\\
+6.1 & Admin dashboard & Administrative overview of users, requests and operations. & Authorised administrator can view totals and filter operational records. & Laksh Jaiswal\\
+6.2 & Collection and recycling reports & Reports for pickup volume, weight and recycling activity. & Totals reconcile with underlying request and intake records for the chosen period. & Laksh Jaiswal\\
+7.1 & Requirements specification & Scope, actors, requirements and constraints document. & All in-scope actors/features are represented and out-of-scope items are explicit. & Laksh Jaiswal\\
+7.2 & Architecture, database and UI design & Component, data and interface design package. & Design covers all in-scope modules and traces to requirements. & Laksh Jaiswal\\
+7.3 & Integration and system testing & Integrated build and end-to-end test record. & Main citizen-to-collector-to-recycler workflow passes documented acceptance tests; defects are logged. & Laksh Jaiswal\\
+7.4 & Deployment and user guide & Deployment package and role-oriented user guide. & System starts using documented steps and each role has task instructions. & Laksh Jaiswal\\
+8.1 & Sprint planning and tracking & Iteration plan, task board and review notes. & Work items have ID, priority and status; reviews record progress and follow-ups. & Laksh Jaiswal\\
+8.2 & Final review and report & Final review record and consolidated report. & Report contains required outputs, limitations and repository reference; files open successfully. & Laksh Jaiswal\\\bottomrule
+\end{longtable}
+\normalsize
+\section{Software Size Estimate}
+The software size is an early planning estimate based on the expected functionality. Project-management work (WBS 8.x) is not counted as source code. The engineering allowance includes test/configuration code.
+\begin{table}[H]\centering\begin{tabular}{lr}\toprule\textbf{Module} & \textbf{Estimated KLOC}\\\midrule
+1 User and Access & 0.6\\
+2 Pickup Requests & 1.1\\
+3 Collection Operations & 1.2\\
+4 Recycling Centre & 0.6\\
+5 Rewards and Alerts & 0.6\\
+6 Administration & 0.8\\
+7 System Engineering & 0.5\\\midrule
+\textbf{Total} & \textbf{5.4}\\\bottomrule\end{tabular}\caption{Estimated size by module}\end{table}
+\section{Basic COCOMO Estimation}
+The Organic Mode equations supplied in the lab manual are:
+\[
+E=2.4(KLOC)^{1.05},\qquad D=2.5E^{0.38},\qquad Staff=\frac{E}{D}.
+\]
+For $KLOC=5.4$:
+\begin{align*}
+E&=2.4(5.4)^{1.05}=14.10\text{ person-months},\\
+D&=2.5(14.10)^{0.38}=6.83\text{ months},\\
+Staff&=14.10/6.83=2.06\text{ persons (theoretical average)}.
+\end{align*}
+Using an assumed cost of Rs.\,55,000 per person-month:
+\[
+Cost=14.10\times 55,000\approx\text{Rs. }775,510\approx\text{Rs. }7.76\text{ lakh}.
+\]
+\begin{table}[H]\centering\begin{tabular}{lr}\toprule\textbf{Parameter} & \textbf{Estimate}\\\midrule
+Mode & Organic\\Software size & 5.4 KLOC\\Effort & 14.10 person-months\\Development time & 6.83 months\\Average staffing & 2.06 persons\\Assumed monthly cost & Rs. 55,000\\Estimated cost & Rs. 7.76 lakh\\\bottomrule\end{tabular}\caption{Basic COCOMO result}\end{table}
+The theoretical staffing value does not mean that multiple students are assigned to this submission. The project is treated as an individual academic project; the COCOMO result is a model-based estimate. The assumed labour rate is an estimation input, not an actual expenditure.
+\section{Three-Point (PERT) Estimation}
+For every work package, the expected time and standard deviation are:
+\[
+T_e=\frac{O+4M+P}{6},\qquad \sigma=\frac{P-O}{6}.
+\]
+Durations are working days. One working day is assumed to contain four productive hours for the PERT effort conversion. The values are planning estimates, not measured development times.
+\small
+\begin{longtable}{p{0.7cm}p{5.0cm}rrrrr}
+\caption{PERT estimate for all 20 work packages (days)}\\\toprule
+\textbf{ID} & \textbf{Work package} & \textbf{O} & \textbf{M} & \textbf{P} & $T_e$ & $\sigma$\\\midrule\endfirsthead
+\toprule\textbf{ID} & \textbf{Work package} & \textbf{O} & \textbf{M} & \textbf{P} & $T_e$ & $\sigma$\\\midrule\endhead
+8.1 & Sprint planning and tracking & 3 & 4 & 6 & 4.17 & 0.50\\
+7.1 & Requirements specification & 2 & 3 & 5 & 3.17 & 0.50\\
+7.2 & Architecture, database and UI design & 3 & 5 & 8 & 5.17 & 0.83\\
+1.1 & Registration and OTP login & 2 & 3 & 5 & 3.17 & 0.50\\
+1.2 & Profiles and user roles & 1 & 2 & 4 & 2.17 & 0.50\\
+2.1 & E-waste request form with photo & 3 & 4 & 7 & 4.33 & 0.67\\
+2.2 & Pickup slot booking & 2 & 4 & 7 & 4.17 & 0.83\\
+2.3 & Request status tracking & 2 & 3 & 6 & 3.33 & 0.67\\
+3.1 & Collector assignment & 3 & 4 & 8 & 4.50 & 0.83\\
+3.2 & Map and route view & 3 & 6 & 12 & 6.50 & 1.50\\
+3.3 & Pickup OTP and weight check & 2 & 3 & 7 & 3.50 & 0.83\\
+4.1 & Intake and segregation log & 2 & 4 & 6 & 4.00 & 0.67\\
+4.2 & Recycling certificate & 1 & 3 & 5 & 3.00 & 0.67\\
+5.1 & Green reward points & 2 & 3 & 5 & 3.17 & 0.50\\
+5.2 & SMS, email and app alerts & 2 & 3 & 8 & 3.67 & 1.00\\
+6.1 & Admin dashboard & 3 & 5 & 9 & 5.33 & 1.00\\
+6.2 & Collection and recycling reports & 2 & 3 & 5 & 3.17 & 0.50\\
+7.3 & Integration and system testing & 4 & 6 & 10 & 6.33 & 1.00\\
+7.4 & Deployment and user guide & 2 & 3 & 6 & 3.33 & 0.67\\
+8.2 & Final review and project report & 2 & 3 & 4 & 3.00 & 0.33\\\midrule
+\multicolumn{5}{r}{\textbf{Total expected work}} & \textbf{79.17} & \\
+\bottomrule\end{longtable}
+\normalsize
+The package estimates sum to 79.17 working days, equivalent to approximately 316.7 productive hours at four hours per day. This is package-level work, not an automatic project duration: the finish date depends on task links and available resource capacity.
+\section{Schedule, Dependencies and Critical Path}
+The supplied schedule is a conservative individual-resource plan. It uses finish-to-start links so one student is not scheduled to perform two full-time packages at once. The schedule uses a five-day work week and a four-hour working day (09:00--13:00), starts on 21 December 2026, and includes sprint-review milestones M0--M3. The ProjectLibre-compatible files are \texttt{schedule/exp2-schedule.xml} and \texttt{schedule/exp2-schedule.pod}.
+
+\begin{landscape}
+\subsection{Individual Schedule Baseline}
+\small
+\begin{longtable}{p{0.9cm}p{6.2cm}p{1.2cm}p{2.3cm}p{2.3cm}p{1.6cm}}
+\caption{Single-resource schedule and finish-to-start predecessor links}\\\toprule
+\textbf{ID} & \textbf{Task} & \textbf{Predecessor} & \textbf{Start} & \textbf{Finish} & \textbf{Duration (days)}\\\midrule\endfirsthead
+\toprule\textbf{ID} & \textbf{Task} & \textbf{Predecessor} & \textbf{Start} & \textbf{Finish} & \textbf{Duration (days)}\\\midrule\endhead
+8.1 & Sprint planning and tracking & -- & 21 Dec 2026 & 25 Dec 2026 & 4.17\\
+7.1 & Requirements specification & 8.1 & 25 Dec 2026 & 30 Dec 2026 & 3.17\\
+7.2 & Architecture, database and UI design & 7.1 & 30 Dec 2026 & 06 Jan 2027 & 5.17\\
+M0 & Sprint 0 review - requirements and design & 7.2 & 06 Jan 2027 & 06 Jan 2027 & Milestone\\
+1.1 & Registration and OTP login & M0 & 06 Jan 2027 & 11 Jan 2027 & 3.17\\
+1.2 & Profiles and user roles & 1.1 & 11 Jan 2027 & 13 Jan 2027 & 2.17\\
+2.1 & E-waste request form with photo & 1.2 & 13 Jan 2027 & 20 Jan 2027 & 4.33\\
+2.2 & Pickup slot booking & 2.1 & 20 Jan 2027 & 26 Jan 2027 & 4.17\\
+2.3 & Request status tracking & 2.2 & 26 Jan 2027 & 29 Jan 2027 & 3.33\\
+3.1 & Collector assignment & 2.3 & 29 Jan 2027 & 05 Feb 2027 & 4.50\\
+3.2 & Map and route view & 3.1 & 05 Feb 2027 & 15 Feb 2027 & 6.50\\
+3.3 & Pickup OTP and weight check & 3.2 & 15 Feb 2027 & 19 Feb 2027 & 3.50\\
+M1 & Sprint 1 review - citizen and collection workflow & 3.3 & 19 Feb 2027 & 19 Feb 2027 & Milestone\\
+4.1 & Intake and segregation log & M1 & 19 Feb 2027 & 25 Feb 2027 & 4.00\\
+4.2 & Recycling certificate & 4.1 & 25 Feb 2027 & 02 Mar 2027 & 3.00\\
+5.1 & Green reward points & 4.2 & 02 Mar 2027 & 05 Mar 2027 & 3.17\\
+5.2 & SMS, email and app alerts & 5.1 & 05 Mar 2027 & 10 Mar 2027 & 3.67\\
+6.1 & Admin dashboard & 5.2 & 10 Mar 2027 & 18 Mar 2027 & 5.33\\
+6.2 & Collection and recycling reports & 6.1 & 18 Mar 2027 & 23 Mar 2027 & 3.17\\
+M2 & Sprint 2 review - recycling, rewards and administration & 6.2 & 23 Mar 2027 & 23 Mar 2027 & Milestone\\
+7.3 & Integration and system testing & M2 & 23 Mar 2027 & 31 Mar 2027 & 6.33\\
+7.4 & Deployment and user guide & 7.3 & 31 Mar 2027 & 06 Apr 2027 & 3.33\\
+8.2 & Final review and project report & 7.4 & 06 Apr 2027 & 09 Apr 2027 & 3.00\\
+M3 & Final sprint review and submission check & 8.2 & 09 Apr 2027 & 09 Apr 2027 & Milestone\\
+\bottomrule
+\end{longtable}
+\normalsize
+\end{landscape}
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{schedule/gantt-preview.png}\caption{Planning Gantt preview generated from the PERT work packages and sequential dependencies. Open the supplied plan in ProjectLibre and export the official Gantt PDF for the lab submission.}\end{figure}
+
+\textbf{Critical path assumption:} because the individual plan links all 20 work packages sequentially, all 20 packages lie on the planned critical chain. The total scheduled package work is 79.17 working days. The provisional finish is 9 April 2027, subject to ProjectLibre's calendar/import interpretation and any academic holidays. This longer duration is the resource-levelled individual plan, not the shorter multi-person parallel draft. Sprint milestones have zero duration.
+
+\begin{figure}[H]\centering\includegraphics[width=0.9\linewidth]{schedule/network-preview.png}\caption{Dependency-chain preview. The exact network view should be opened and exported from ProjectLibre.}\end{figure}
+\section{Resource Assignment}
+All project work packages are assigned to one resource, Laksh Jaiswal, consistent with the individual-project assumption used in the detailed report. The role-based WBS represents responsibilities performed by Laksh Jaiswal, not separate people. The supplied ProjectLibre plan assigns all non-milestone activities to this resource. Since finish-to-start links are used throughout, no two full-time work packages overlap.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{schedule/planned-resource-histogram.png}\caption{Planned weekly resource histogram for the single resource, Laksh Jaiswal. The dashed line is the assumed 20 productive hours per week.}\end{figure}
+\section{Reference Images from the Earlier Parallel Schedule Draft}
+The supplied planned Gantt and network PNGs represent an earlier parallel schedule with multiple concurrent task streams. They are retained here for traceability only. Because this report is an individual project, those parallel dates are not used as the final resource-feasible baseline. The individual schedule and histogram above use one resource and finish-to-start sequencing.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{schedule/planned-gantt.png}\caption{Earlier parallel Gantt schedule supplied as reference; not the individual baseline.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{schedule/planned-network-diagram.png}\caption{Earlier parallel dependency network supplied as reference; the individual plan is sequential.}\end{figure}
+
+\section{Consistency Check with Experiment 1}
+The project name and concept remain the same as Experiment 1: E-waste Pickup and Recycling System, with citizens, collectors, recyclers and a payment gateway as the identified actors and pickup routing/credit points as design-depth features. This Experiment 2 WBS elaborates those features into estimable work packages. The planning approach is \ProcessModel. Incremental delivery is supported by grouping packages into reviewable increments; prototyping and risk investigation can be used for uncertain map, notification and OTP workflows.
+\section{Assumptions and Limitations}
+\begin{itemize}[nosep]
+\item This schedule uses an individual academic-project assumption and assigns one student as the resource.
+\item Vellore and Chennai are assumed geographic workstreams for the WBS exercise; they do not indicate separate team members.
+\item The 5.4 KLOC value is an approximate planning assumption.
+\item Basic COCOMO cost uses an assumed Rs.\,55,000 per person-month rate.
+\item Four productive hours per working day and five working days per week are assumed; no public holidays are excluded from the generated preview.
+\item PERT durations are estimates; the task links and schedule must be checked in ProjectLibre after import.
+\item The PERT package total and COCOMO model estimate use different planning bases. The 317-hour PERT estimate is a scoped academic prototype plan, while COCOMO estimates a larger theoretical software-development effort; the two should not be treated as interchangeable.
+\item The tool versions shown are the versions supplied for this report and should be checked against the installed applications. Official ProjectLibre screenshots/PDF exports should be added after completing the lab tool workflow.
+\end{itemize}
+\section{Result}
+The E-waste Pickup and Recycling System was decomposed into 20 work packages and represented in product, process, geographic and role-based WBS views. The dictionary defines the deliverable, owner and acceptance criterion for every package. The system size was estimated at 5.4 KLOC; Basic COCOMO Organic Mode gives approximately 14.10 person-months, 6.83 months and a theoretical average of 2.06 persons. PERT gives approximately 79.17 working days of package-level work (316.7 productive hours). A single-resource dependency-based schedule and sprint-review milestones were prepared for inspection in ProjectLibre.
+\section{Repository Link and Tag}
+\textbf{GitHub repository:}\\
+\href{\RepoLink}{\nolinkurl{https://github.com/lakshjaiswal15/E-waste-picking-and-recycling}}\\
+\textbf{Folder:} \texttt{docs/exp2-wbs/}\\
+\textbf{Git tag:} \texttt{exp2-final}
+\section{AI-use Declaration}
+AI assistance was used to obtain initial estimation inputs, support the Basic COCOMO and PERT calculations, and help with LaTeX report formatting. The student reviewed the estimation assumptions and calculation results. The WBS diagrams are included as editable draw.io files and must be checked and approved by the student. The student is responsible for verifying the final diagrams, schedule and report before submission.
+\end{document}
