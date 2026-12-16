@@ -1,8 +1,3 @@
-% =====================================================================
-% Experiment 1 - E-waste Pickup and Recycling System
-% LAKSH JAISWAL | 24BAI0111
-% Compile using pdfLaTeX (run twice for references and table numbering).
-% =====================================================================
 
 \documentclass[11pt,a4paper]{article}
 
@@ -24,7 +19,7 @@
 \usepackage{graphicx}
 \usepackage{graphicx}
 \usepackage{float}
-=
+
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \renewcommand{\arraystretch}{1.25}
@@ -49,10 +44,13 @@
 \titlespacing*{\subsection}{0pt}{9pt}{4pt}
 
 \newcommand{\studentcaption}[1]{#1\\\textit{Prepared by LAKSH JAISWAL (24BAI0111)}}
-\newcommand{\placeholder}[1]{\textit{[To be filled before submission: #1]}}
+\newcommand{\RepoLink}{https://github.com/lakshjaiswal15/E-waste-picking-and-recycling}
 
 \begin{document}
 
+% =====================================================================
+% 1. Experiment number, title and date
+% =====================================================================
 \begin{center}
     {\Large\bfseries EXPERIMENT 1}\\[5pt]
     {\LARGE\bfseries Analysis and Identification of a Suitable\\
@@ -86,25 +84,26 @@ Submission date & 09 December 2026\\
 \end{tabularx}
 \end{table}
 
+% =====================================================================
+% 2. Aim
+% =====================================================================
 \section{Aim}
 
 To study the characteristics and requirements of the E-waste Pickup and Recycling System, compare suitable software development process models, and select the most appropriate model using a weighted decision matrix. The selected model is intended to guide the planning, design, development and testing activities of the project throughout the remaining laboratory experiments.
 
-
+% =====================================================================
+% 3. Tools used with versions
+% =====================================================================
 \section{Tools Used (with Versions)}
-
-The following tools were used for preparing the experiment reports, diagrams,
-calculations and project schedule. The installed software versions should be
-verified before final submission.
 
 \begin{table}[H]
 \centering
-\caption{\studentcaption{Tools used for the project experiment 1 and 2}}
-\small
-\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.3cm}X@{}}
+\caption{Tools used in Experiment 1}
+\begin{tabularx}{\linewidth}{p{4cm}p{4cm}X}
 \toprule
 \textbf{Tool} & \textbf{Version} & \textbf{Purpose}\\
 \midrule
+
 LaTeX / pdfLaTeX
 & TeX Live 2026
 & Preparing and compiling the experiment report.\\
@@ -133,10 +132,10 @@ Canva
 GitHub Projects
 & Web application; version not applicable
 & Creating and managing the project backlog and Agile board.\\
+
 \bottomrule
 \end{tabularx}
 \end{table}
-
 
 \section{Brief Theory}
 
@@ -147,6 +146,7 @@ Different models are useful in different situations. The Waterfall model follows
 For the E-waste Pickup and Recycling System, some requirements are known, such as citizen registration, item listing and pickup booking. Other details, including credit-point rules, accepted item categories, pickup-slot policies and recycler confirmation, may change after feedback. The system also includes technical challenges such as pickup-route planning and payment-gateway integration. Therefore, a process that supports early delivery, feedback and risk investigation is useful.
 
 A weighted decision matrix provides a structured way to compare process models. Each criterion is assigned a weight according to its importance, and every model receives a score from 1 to 5. The weighted score is calculated by multiplying each criterion's weight by the model's score, adding the contributions and dividing the total by 100. The comparison supports a reasoned selection rather than relying only on personal preference.
+
 
 \section{Procedure Followed}
 
@@ -314,6 +314,7 @@ The laboratory instructions describe a team-based activity. This project record 
 
 The two highest scores are Incremental (3.65) and Scrum (3.60), with a difference of only 0.05. The selected approach combines Incremental delivery with a lightweight Scrum workflow. A short prototyping phase is planned to clarify the booking and route screens, and time-boxed investigations are planned for routing and payment integration. This is a tailoring decision based on the weighted comparison, not a claim that the project has already completed these development activities.
 
+
 \section{Outputs}
 
 The main output of this experiment is the documented process-model selection for the E-waste Pickup and Recycling System. The tables and diagrams below represent the analysis and proposed development approach.
@@ -416,32 +417,20 @@ The following checks will be applied when later experiment outputs are prepared:
 
 The characteristics of the E-waste Pickup and Recycling System were analysed, and six software process models were compared using a weighted decision matrix. The Incremental model obtained the highest score of 3.65, followed closely by Scrum with 3.60. Based on these results, a combined approach was selected in which the system will be delivered through actor-wise functional increments and managed using lightweight Scrum sprints. A short prototyping phase and early risk investigations were also included to address uncertainties in pickup routing and payment-gateway integration. Thus, a justified process-model plan has been established to guide the remaining development and documentation experiments.
 
-\section{Repository Link and Experiment Tag}
 
-The project repository is intended to contain the report and the supporting artefacts for each laboratory experiment. The final version of this experiment should be committed and tagged so that the submitted version can be identified.
+\section{Project Repository}
 
-\begin{table}[H]
-\centering
-\caption{\studentcaption{Repository and version-control details}}
 \begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
 \toprule
 \textbf{Item} & \textbf{Details}\\
 \midrule
 Repository name & E-waste Pickup and Recycling System\\
-Repository URL & \placeholder{Insert the actual GitHub repository URL}\\
-Experiment folder & \texttt{docs/exp1-process-model/}\\
-Report file & \texttt{exp1-process-model.tex} and compiled PDF\\
-Git tag & \texttt{exp1-final}\\
-Suggested commit message & \texttt{docs(exp1): add process model selection report}\\
+GitHub link &
+\href{https://github.com/lakshjaiswal15/E-waste-picking-and-recycling}
+{\nolinkurl{https://github.com/lakshjaiswal15/E-waste-picking-and-recycling}}\\
 \bottomrule
 \end{tabularx}
-\end{table}
 
-The final report and any supporting decision-matrix file should be committed to the repository. The tag \texttt{exp1-final} should be created after checking the final files and confirming that the repository URL is correct.
-
-% =====================================================================
-% 10. AI-use declaration
-% =====================================================================
 \section{AI-use Declaration}
 
 AI assistance was used only for preparing and formatting the LaTeX source code of this report and for suggesting the distribution of weights among the decision criteria in the weighted decision matrix. The decision criteria themselves were independently identified and formulated by me based on my understanding of the E-waste Pickup and Recycling System, without using AI assistance.
